@@ -6,7 +6,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Arcade Vault: a retro-arcade web platform to play games online and compete for high scores (UI copy is in Spanish). The project follows a spec-driven workflow (`/spec` and `/spec-impl`) using skills installed via `npx skills@latest add Klerith/fernando-skills` (see README.md).
 
-The app is at a very early stage: `app/` is still the create-next-app scaffold (`app/layout.tsx` still has the default "Create Next App" metadata, `app/page.tsx` is the starter page). Nothing from the design has been ported yet.
+The five prototype screens are already ported to App Router routes as a visual shell with mock data (spec `specs/01-mvp-pantallas-visuales.md`): `/` (library), `/juegos/[id]` (detail), `/juegos/[id]/jugar` (player, decorative arena with simulated score, no real game), `/acceso` (auth) and `/salon` (hall of fame). Still mock/out of scope: real games, backend, real auth/OAuth, and reading `av_scores` into the listings.
+
+Layout of the port:
+
+- `lib/data.ts` — typed `GAMES`, `CATS`, `seededScores` (deterministic, no `Math.random`/`Date`; keep it that way to avoid hydration mismatches).
+- `lib/session.ts` + `components/session-provider.tsx` — mock session in `localStorage["av_user"]` and scores in `localStorage["av_scores"]`, read through `useSyncExternalStore` (server snapshot is always guest). Use the `useSession()` hook (`user`, `login`, `signOut`, `saveScore`).
+- `components/` — `nav`, `footer`, `library`, `game-card`, `game-player`, `auth-form`, `hall-of-fame`. Only stateful pieces are Client Components; the `app/` pages stay Server Components.
+- `app/globals.css` already contains the full design system from the prototype; reuse its classes rather than rewriting to Tailwind utilities.
+- Known quirk: with `cacheComponents`, an unknown game id renders the 404 page but the HTTP status is 200 (the response streams before `notFound()` resolves).
 
 ## Skills
 
@@ -27,7 +35,7 @@ Next 16.5.3 / React 19.3 with breaking changes versus common training data (see 
 
 ## Design reference (`references/templates/`)
 
-A standalone prototype of the intended UI ("Arcade Vault · Portal Retro") lives in `references/templates/`. It is the visual/behavioral source of truth to port into Next.js; it is not part of the build. It is React 18 UMD + in-browser Babel, loaded by `Arcade Vault.html` as separate script files that share globals (hence renamed hooks like `useStateApp`):
+A standalone prototype of the intended UI ("Arcade Vault · Portal Retro") lives in `references/templates/`. It was the visual/behavioral source of truth for the port above and remains the reference for any visual question; it is not part of the build. It is React 18 UMD + in-browser Babel, loaded by `Arcade Vault.html` as separate script files that share globals (hence renamed hooks like `useStateApp`):
 
 - `data.jsx` — mock `GAMES` (id, title, cat, cover, color, best, plays) and other shared data.
 - `app.jsx` — root `App`: hash-based router (`route = {name, id}` JSON-encoded in `location.hash`), screens `biblioteca` (Library), `detalle` (GameDetail), `player` (GamePlayer), `auth`, `salon` (HallOfFame). Auth user in `localStorage["av_user"]`, scores appended to `localStorage["av_scores"]`.
