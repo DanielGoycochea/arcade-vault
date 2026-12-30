@@ -8,14 +8,10 @@ Arcade Vault: a retro-arcade web platform to play games online and compete for h
 
 The app is at a very early stage: `app/` is still the create-next-app scaffold (`app/layout.tsx` still has the default "Create Next App" metadata, `app/page.tsx` is the starter page). Nothing from the design has been ported yet.
 
-## Commands
+## Skills
 
-```bash
-npm run dev     # next dev (Turbopack)
-npm run build   # next build
-npm start       # next start
-npm run lint    # eslint (flat config: next core-web-vitals + typescript)
-```
+usa siempre /frontend-design para diseñar la interfaz del usuario
+
 
 There is no test runner configured. No git repository is initialized.
 
