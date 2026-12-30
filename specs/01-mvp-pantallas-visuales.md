@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual: todas las pantallas del prototipo en Next.js
 
-> **Estado:** aprobado
+> **Estado:** Implementado
 > **Depende de:** ninguna (parte del scaffold actual con `app/globals.css` y fuentes ya portados)
 > **Fecha:** 2026-12-30
 > **Objetivo:** Portar las cinco pantallas de `references/templates/` (biblioteca, detalle, reproductor, acceso y salón de la fama) a rutas reales del App Router, solo en su parte visual y sin implementar ningún juego.
