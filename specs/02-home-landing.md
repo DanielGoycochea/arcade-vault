@@ -1,6 +1,6 @@
 # SPEC 02 — Home (landing) en `/` y biblioteca en `/biblioteca`
 
-> **Estado:** Borrador
+> **Estado:** aprobado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-31
 > **Objetivo:** Añadir la landing "Inicio" del prototipo `references/templates/home-about/` como nueva página `/` y mover la biblioteca actual a `/biblioteca`.
